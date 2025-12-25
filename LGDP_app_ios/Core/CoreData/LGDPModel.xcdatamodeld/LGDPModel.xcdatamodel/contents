@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="23605" systemVersion="24D70" minimumToolsVersion="Automatic" sourceLanguage="Swift" usedWithSwiftData="YES" userDefinedModelVersionIdentifier="">
+    <entity name="CategoriaEntity" representedClassName="CategoriaEntity" syncable="YES" codeGenerationType="class">
+        <attribute name="id" optional="YES" attributeType="String"/>
+        <attribute name="nombre" optional="YES" attributeType="String"/>
+    </entity>
+    <entity name="PedidoDetalleEntity" representedClassName="PedidoDetalleEntity" syncable="YES" codeGenerationType="class">
+        <attribute name="cantidad" optional="YES" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="comentario" optional="YES" attributeType="String"/>
+        <attribute name="nombreProducto" optional="YES" attributeType="String"/>
+        <attribute name="pedidoId" optional="YES" attributeType="String"/>
+        <attribute name="precioUnitario" optional="YES" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="productoId" optional="YES" attributeType="String"/>
+        <relationship name="pedidoPadre" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="PedidoEntity" inverseName="detalles" inverseEntity="PedidoEntity"/>
+    </entity>
+    <entity name="PedidoEntity" representedClassName="PedidoEntity" syncable="YES" codeGenerationType="class">
+        <attribute name="estado" optional="YES" attributeType="String"/>
+        <attribute name="fecha" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="nombreCliente" optional="YES" attributeType="String"/>
+        <attribute name="numeroPedido" optional="YES" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="pedidoId" optional="YES" attributeType="String"/>
+        <attribute name="sincronizado" optional="YES" attributeType="Boolean" usesScalarValueType="YES"/>
+        <attribute name="total" optional="YES" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="usuarioId" optional="YES" attributeType="String"/>
+        <relationship name="detalles" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="PedidoDetalleEntity" inverseName="pedidoPadre" inverseEntity="PedidoDetalleEntity"/>
+    </entity>
+    <entity name="ProductoEntity" representedClassName="ProductoEntity" syncable="YES" codeGenerationType="class">
+        <attribute name="categoriaId" optional="YES" attributeType="String"/>
+        <attribute name="descripcion" optional="YES" attributeType="String"/>
+        <attribute name="imagen" optional="YES" attributeType="String"/>
+        <attribute name="nombre" optional="YES" attributeType="String"/>
+        <attribute name="operacionPendiente" optional="YES" attributeType="String"/>
+        <attribute name="precio" optional="YES" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="productoId" optional="YES" attributeType="String"/>
+        <attribute name="recomendado" optional="YES" attributeType="Boolean" usesScalarValueType="YES"/>
+        <attribute name="sincronizado" optional="YES" attributeType="Boolean" usesScalarValueType="YES"/>
+        <attribute name="stock" optional="YES" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="ultimaActualizacion" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+    </entity>
+    <entity name="UsuarioEntity" representedClassName="UsuarioEntity" syncable="YES" codeGenerationType="class">
+        <attribute name="activo" optional="YES" attributeType="Boolean" usesScalarValueType="YES"/>
+        <attribute name="apellidos" optional="YES" attributeType="String"/>
+        <attribute name="dni" optional="YES" attributeType="String"/>
+        <attribute name="email" optional="YES" attributeType="String"/>
+        <attribute name="nombres" optional="YES" attributeType="String"/>
+        <attribute name="rol" optional="YES" attributeType="String"/>
+        <attribute name="uid" optional="YES" attributeType="String"/>
+    </entity>
+</model>
