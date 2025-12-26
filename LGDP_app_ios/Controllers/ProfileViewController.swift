@@ -8,7 +8,7 @@
 import UIKit
 
 class ProfileViewController: UIViewController {
-
+    
     
     @IBOutlet weak var nombresLabel: UILabel!
     @IBOutlet weak var apellidosLabel: UILabel!
@@ -19,12 +19,12 @@ class ProfileViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         if let usuario = SessionManager.shared.usuarioActual {
-                nombresLabel.text = usuario.nombres
-                apellidosLabel.text = usuario.apellidos
-                dniLabel.text = usuario.dni
-                emailLabel.text = usuario.email
-                rolLabel.text = usuario.rol.rawValue
-            }
+            nombresLabel.text = usuario.nombres
+            apellidosLabel.text = usuario.apellidos
+            dniLabel.text = usuario.dni
+            emailLabel.text = usuario.email
+            rolLabel.text = usuario.rol.rawValue
+        }
     }
     
     @IBAction func cerrarSesion(_ sender: Any) {

@@ -24,10 +24,20 @@ class ProductosTableViewCell: UITableViewCell {
         imgProducto.clipsToBounds = true
     }
     
-    override func setSelected(_ selected: Bool, animated: Bool) {
-        super.setSelected(selected, animated: animated)
+    // Método para llenar la celda desde el ViewController
+        func configurar(con prod: Producto) {
+            lblNombre.text = prod.nombre
+            lblIdProd.text = "ID: \(prod.id)"
+            lblPrecio.text = String(format: "S/ %.2f", prod.precio)
+            lblStock.text = "Stock: \(prod.stock)"
+            lblDescripcion.text = prod.descripcion
+            
+            imgProducto.configurarImagen(nombre: prod.imagen)
+        }
         
-        // Configure the view for the selected state
-    }
-    
+        // Limpieza al reutilizar la celda para evitar parpadeos de imágenes viejas
+        override func prepareForReuse() {
+            super.prepareForReuse()
+            imgProducto.image = nil
+        }
 }

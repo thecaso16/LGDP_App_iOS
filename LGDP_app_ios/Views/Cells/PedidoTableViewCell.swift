@@ -37,36 +37,7 @@ class PedidoTableViewCell: UITableViewCell {
         especificacionTextField.text = item.comentario
         subtotal.text = String(format: "S/. %.2f", item.subtotal)
         
-        // --- LÓGICA DE IMAGEN ACTUALIZADA ---
-        
-        // 1. Intentar cargar como imagen local
-        if let imagenLocal = UIImage(named: item.imagen) {
-            self.imagen.image = imagenLocal
-        }
-        // 2. Si es una URL de Firebase/Internet
-        else if item.imagen.hasPrefix("http") {
-            // Imagen temporal mientras descarga
-            self.imagen.image = UIImage(systemName: "photo")
-            self.imagen.tintColor = .systemGray4
-            
-            guard let url = URL(string: item.imagen) else { return }
-            
-            URLSession.shared.dataTask(with: url) { [weak self] data, response, error in
-                if let data = data, let image = UIImage(data: data) {
-                    DispatchQueue.main.async {
-                        // Validamos que la celda aún represente al mismo producto tras el scroll
-                        if self?.productoId == item.productoId {
-                            self?.imagen.image = image
-                        }
-                    }
-                }
-            }.resume()
-        }
-        // 3. Imagen por defecto si falla todo
-        else {
-            self.imagen.image = UIImage(systemName: "cart.fill")
-            self.imagen.tintColor = .systemGray4
-        }
+        self.imagen.configurarImagen(nombre: item.imagen)
     }
     
     @IBAction func stepperCambio(_ sender: UIStepper) {

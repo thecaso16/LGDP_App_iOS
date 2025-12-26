@@ -9,7 +9,7 @@ import UIKit
 import CoreData
 
 class OrdenViewController: UIViewController, UITableViewDataSource, UITableViewDelegate {
-
+    
     @IBOutlet weak var ordenTableView: UITableView!
     var pedidos: [PedidoEntity] = []
     
@@ -27,7 +27,7 @@ class OrdenViewController: UIViewController, UITableViewDataSource, UITableViewD
         
         cargarPedidosDeHoy()
     }
-
+    
     @objc func recargarDatos() {
         DispatchQueue.main.async {
             self.cargarPedidosDeHoy() // Este método ya tiene el fetch y el reloadData
@@ -75,8 +75,8 @@ class OrdenViewController: UIViewController, UITableViewDataSource, UITableViewD
         formatter.dateFormat = "dd/MM/yyyy - hh:mm a"
         if let fechaPedido = pedido.fecha {
             cell.lblHora.text = formatter.string(from: fechaPedido)
-            }
-       
+        }
+        
         
         // Color por estado
         switch pedido.estado {

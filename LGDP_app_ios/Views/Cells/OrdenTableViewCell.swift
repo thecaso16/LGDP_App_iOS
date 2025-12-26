@@ -19,9 +19,9 @@ class OrdenTableViewCell: UITableViewCell {
     // Callback para avisar al ViewController
     private var pedidoID: String?
     
-       
+    
     override func awakeFromNib() {
         super.awakeFromNib()
     }
-
+    
 }

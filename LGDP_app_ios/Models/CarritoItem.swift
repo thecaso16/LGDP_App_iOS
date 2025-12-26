@@ -12,7 +12,7 @@ struct CarritoItem {
     var cantidad: Int
     let precio: Double
     var comentario: String?
-
+    
     var subtotal: Double {
         Double(cantidad) * precio
     }

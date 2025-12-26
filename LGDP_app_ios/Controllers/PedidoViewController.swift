@@ -61,6 +61,9 @@ class PedidoViewController: UIViewController, UITableViewDataSource {
     }
     
     @IBAction func btnGuardarPedido(_ sender: UIButton) {
+        
+        view.endEditing(true)
+        
         // 1. Validar nombre del cliente
         guard let nombre = clienteTextField.text, !nombre.isEmpty else {
             mostrarAlerta(titulo: "Dato requerido", mensaje: "Por favor, ingresa el nombre del cliente.")

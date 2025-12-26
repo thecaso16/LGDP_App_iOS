@@ -24,7 +24,27 @@ class LoginViewController: UIViewController {
         let correo = emailText.text ?? ""
         let clave = passwordText.text ?? ""
         
+        // 1. VALIDACIÓN DE CAMPOS VACÍOS
+        if correo.isEmpty && clave.isEmpty {
+            self.mostrarAlerta(titulo: "Campos Vacíos", mensaje: "Por favor, ingresa tu correo y contraseña.")
+            return
+        }
+        
+        if correo.isEmpty {
+            self.mostrarAlerta(titulo: "Correo Requerido", mensaje: "Por favor, ingresa tu correo electrónico.")
+            return
+        }
+        
+        if clave.isEmpty {
+            self.mostrarAlerta(titulo: "Contraseña Requerida", mensaje: "Por favor, ingresa tu contraseña.")
+            return
+        }
+        
         Auth.auth().signIn(withEmail: correo, password: clave) { result, error in
+            if let error = error {
+                self.manejarErrorAuth(error)
+                return
+            }
             if let resultado = result {
                 let uid = resultado.user.uid
                 print("Login correcto: \(uid)")
@@ -34,6 +54,26 @@ class LoginViewController: UIViewController {
                 self.showAlertError()
             }
         }
+    }
+    
+    // Función para manejar errores de Firebase (Credenciales incorrectas, etc.)
+    private func manejarErrorAuth(_ error: Error) {
+        let errorCode = (error as NSError).code
+        var mensaje = "Ocurrió un error al intentar iniciar sesión."
+        
+        // Firebase Auth Error Codes
+        switch errorCode {
+        case AuthErrorCode.invalidEmail.rawValue:
+            mensaje = "El formato del correo electrónico no es válido."
+        case AuthErrorCode.wrongPassword.rawValue, AuthErrorCode.userNotFound.rawValue:
+            mensaje = "Credenciales incorrectas. Verifique su correo y contraseña."
+        case AuthErrorCode.networkError.rawValue:
+            mensaje = "Error de red. Verifique su conexión a internet."
+        default:
+            mensaje = "Verifique sus credenciales e intente nuevamente."
+        }
+        
+        self.mostrarAlerta(titulo: "Error de Acceso", mensaje: mensaje)
     }
     
     @IBAction func forgotPasswordAction(_ sender: Any) {

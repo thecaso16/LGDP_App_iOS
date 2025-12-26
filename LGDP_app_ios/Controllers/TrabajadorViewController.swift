@@ -59,7 +59,7 @@ extension TrabajadorViewController: ProductoCellDelegate {
         guard let index = productos.firstIndex(where: { $0.id == producto.id }) else { return }
         let indexPath = IndexPath(row: index, section: 0)
         let cell = recomendadoTableView.cellForRow(at: indexPath) as? ProductoTableViewCell
-
+        
         if exitoStock {
             CarritoManager.shared.agregar(producto: producto, cantidad: cantidad)
             

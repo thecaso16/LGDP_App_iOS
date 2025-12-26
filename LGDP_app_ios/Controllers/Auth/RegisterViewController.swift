@@ -46,9 +46,11 @@ class RegisterViewController: UIViewController {
             lblPassword.isHidden = true
             passwordText.isHidden = true
             
-            // Bloqueamos el email (identificador único)
+            // Bloqueamos el email y dni (identificador único)
             emailText.isEnabled = false
             emailText.alpha = 0.6
+            dniText.isEnabled = false
+            dniText.alpha = 0.6
             
             // Mostramos controles de estado
             lblActivo.isHidden = false
@@ -77,28 +79,51 @@ class RegisterViewController: UIViewController {
         let dni = dniText.text ?? ""
         let email = emailText.text ?? ""
         let password = passwordText.text ?? ""
-
-        // 1. Validar campos básicos (siempre obligatorios)
-        if [nombre, apellidos, dni, email].contains(where: { $0.isEmpty }) {
-            mostrarAlerta(titulo: "Error", mensaje: "Nombre, Apellidos, DNI y Email son obligatorios")
+        
+        // --- VALIDACIONES LOCALES INDEPENDIENTES ---
+        
+        if nombre.isEmpty {
+            mostrarAlerta(titulo: "Campo Obligatorio", mensaje: "El nombre es necesario.")
             return
         }
-
-        // 2. Validación específica para NUEVOS usuarios
+        
+        if apellidos.isEmpty {
+            mostrarAlerta(titulo: "Campo Obligatorio", mensaje: "Los apellidos son necesarios.")
+            return
+        }
+        
+        if dni.count != 8 || Int(dni) == nil{ // Asumiendo DNI de 8 dígitos
+            mostrarAlerta(titulo: "DNI Inválido", mensaje: "El DNI debe tener exactamente 8 dígitos numéricos.")
+            return
+        }
+        
+        if !validarEmailFormato(email) {
+            mostrarAlerta(titulo: "Email Inválido", mensaje: "Por favor, ingresa un correo electrónico real.")
+            return
+        }
+        
+        // Validación de contraseña solo para nuevos registros
         if usuarioAEditar == nil {
             if password.isEmpty {
                 mostrarAlerta(titulo: "Error", mensaje: "La contraseña es obligatoria para nuevos registros")
                 return
             }
-            
-            let passwordRegex = "^(?=.*[A-Za-z])(?=.*\\d)[A-Za-z\\d.@]{6,}$"
-            let passwordPred = NSPredicate(format: "SELF MATCHES %@", passwordRegex)
-            if !passwordPred.evaluate(with: password) {
-                mostrarAlerta(titulo: "Contraseña inválida", mensaje: "Debe tener al menos 6 caracteres, letras y números.")
-                return
+            if usuarioAEditar == nil {
+                if password.count < 6 {
+                    mostrarAlerta(titulo: "Seguridad", mensaje: "La contraseña debe tener al menos 6 caracteres.")
+                    return
+                }
+                
+                // Validación de complejidad (Opcional, pero recomendada)
+                let passwordRegex = "^(?=.*[A-Za-z])(?=.*\\d).{6,}$"
+                let passwordPred = NSPredicate(format: "SELF MATCHES %@", passwordRegex)
+                if !passwordPred.evaluate(with: password) {
+                    mostrarAlerta(titulo: "Contraseña Débil", mensaje: "La contraseña debe incluir letras y números.")
+                    return
+                }
             }
         }
-
+        
         if let user = usuarioAEditar {
             actualizarUsuarioFirestore(uid: user.uid, nombre: nombre, apellidos: apellidos, dni: dni)
         } else {
@@ -131,6 +156,12 @@ class RegisterViewController: UIViewController {
                 self.navigationController?.popViewController(animated: true)
             }
         }
+    }
+    
+    private func validarEmailFormato(_ email: String) -> Bool {
+        let emailRegEx = "[A-Z0-9a-z._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,64}"
+        let emailPred = NSPredicate(format:"SELF MATCHES %@", emailRegEx)
+        return emailPred.evaluate(with: email)
     }
     
     private func verificarUnicidad(email: String, dni: String, completion: @escaping (String?) -> Void) {

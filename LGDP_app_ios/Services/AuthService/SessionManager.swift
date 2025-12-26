@@ -17,22 +17,22 @@ final class SessionManager {
     
     // Referencia al contexto de Core Data (desde AppDelegate)
     private var context: NSManagedObjectContext {
-            return (UIApplication.shared.delegate as! AppDelegate).persistentContainer.viewContext
-        }
-
+        return (UIApplication.shared.delegate as! AppDelegate).persistentContainer.viewContext
+    }
+    
     private init() {
         self.usuarioActual = cargarSesionDesdeCoreData()
     }
-
+    
     // MARK: - Propiedades de Verificación
     var esAdmin: Bool {
         return usuarioActual?.rol == .admin
     }
-
+    
     var esTrabajador: Bool {
         return usuarioActual?.rol == .trabajador
     }
-
+    
     // MARK: - Lógica de Sesión
     
     func iniciarSesion(_ usuario: Usuario) {
@@ -41,7 +41,7 @@ final class SessionManager {
         UserDefaults.standard.synchronize()
         guardarEnCoreData(usuario)
     }
-
+    
     func cerrarSesion() {
         self.usuarioActual = nil
         
@@ -50,9 +50,9 @@ final class SessionManager {
         
         borrarDeCoreData()
     }
-
+    
     // MARK: - Métodos Privados de Core Data
-
+    
     private func guardarEnCoreData(_ usuario: Usuario) {
         borrarDeCoreData()
         
@@ -72,7 +72,7 @@ final class SessionManager {
             print(" Error al guardar en Core Data: \(error.localizedDescription)")
         }
     }
-
+    
     private func cargarSesionDesdeCoreData() -> Usuario? {
         let request: NSFetchRequest<UsuarioEntity> = UsuarioEntity.fetchRequest()
         
@@ -94,7 +94,7 @@ final class SessionManager {
         }
         return nil
     }
-
+    
     private func borrarDeCoreData() {
         let fetchRequest: NSFetchRequest<NSFetchRequestResult> = UsuarioEntity.fetchRequest()
         let deleteRequest = NSBatchDeleteRequest(fetchRequest: fetchRequest)

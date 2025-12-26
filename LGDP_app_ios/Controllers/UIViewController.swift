@@ -10,9 +10,13 @@ import FirebaseAuth
 
 extension UIViewController {
     
-    func mostrarAlerta(titulo: String, mensaje: String) {
+    func mostrarAlerta(titulo: String, mensaje: String, completion: (() -> Void)? = nil) {
         let alert = UIAlertController(title: titulo, message: mensaje, preferredStyle: .alert)
-        alert.addAction(UIAlertAction(title: "OK", style: .default))
+        let okAction = UIAlertAction(title: "OK", style: .default) { _ in
+            // Si el usuario presiona OK, ejecutamos el código que pasamos
+            completion?()
+        }
+        alert.addAction(okAction)
         present(alert, animated: true)
     }
     

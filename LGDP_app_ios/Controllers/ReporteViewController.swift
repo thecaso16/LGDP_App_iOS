@@ -36,7 +36,7 @@ class ReporteViewController: UIViewController, UITableViewDataSource {
         
         cargarReportes(para: Date())
     }
-
+    
     @objc func refrescarReporte() {
         DispatchQueue.main.async {
             self.cargarReportes(para: self.datePicker.date)

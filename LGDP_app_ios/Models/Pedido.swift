@@ -8,7 +8,7 @@
 import Foundation
 
 struct Pedido {
-
+    
     let pedidoId: String
     let numeroPedido: Int
     let fecha: Date

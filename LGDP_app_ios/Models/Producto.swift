@@ -8,7 +8,7 @@
 import Foundation
 
 struct Producto {
-
+    
     let id: String
     let imagen: String
     let nombre: String

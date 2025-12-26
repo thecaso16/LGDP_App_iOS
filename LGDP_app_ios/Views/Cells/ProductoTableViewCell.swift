@@ -41,28 +41,7 @@ class ProductoTableViewCell: UITableViewCell {
         precio.text = "S/. \(producto.precio)"
         stock.text = "Stock: \(producto.stock)"
         
-        if let imagenLocal = UIImage(named: producto.imagen) {
-            self.imagen.image = imagenLocal
-        }
-        else if producto.imagen.hasPrefix("http") {
-            self.imagen.image = UIImage(systemName: "photo")
-            
-            guard let url = URL(string: producto.imagen) else { return }
-            
-            URLSession.shared.dataTask(with: url) { data, response, error in
-                if let data = data, let image = UIImage(data: data) {
-                    DispatchQueue.main.async {
-                        if self.producto?.id == producto.id {
-                            self.imagen.image = image
-                        }
-                    }
-                }
-            }.resume()
-        }
-        else {
-            self.imagen.image = UIImage(systemName: "cup.and.saucer.fill")
-            self.imagen.tintColor = .systemGray4
-        }
+        imagen.configurarImagen(nombre: producto.imagen)
     }
     
     @IBAction func stepperCambio(_ sender: UIStepper) {
@@ -80,7 +59,7 @@ class ProductoTableViewCell: UITableViewCell {
         // Limpia el estado cuando la celda se va a volver a usar en otra fila
         resetearCantidad()
     }
-
+    
     func resetearCantidad() {
         self.cantidad = 1
         self.stepper.value = 1

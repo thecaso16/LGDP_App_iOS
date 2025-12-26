@@ -7,7 +7,7 @@ class ChatService {
         name: "gemini-2.0-flash",
         apiKey: "AIzaSyB-YjoBtBtKev5ICb4ZIxmjM6Rs8axXJ-I"
     )
-
+    
     private let instruccionesApp = """
     Eres el asistente virtual de la app 'Las Galletas de Pau'. Ayudas a los trabajadores.
     Información importante:
@@ -17,7 +17,7 @@ class ChatService {
     4. Reportes: Pantalla 'Reporte de pedidos' para ver ventas del turno.
     Responde siempre de forma amable, corta y en español.
     """
-
+    
     func enviarPregunta(_ mensajeUsuario: String) async -> String {
         let prompt = "\(instruccionesApp)\n\nPregunta del trabajador: \(mensajeUsuario)"
         

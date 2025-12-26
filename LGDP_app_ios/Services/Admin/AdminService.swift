@@ -104,7 +104,7 @@ final class AdminService {
             completion(nuevoID)
         }
     }
-
+    
     // Actualizamos el método de guardar para que acepte el ID generado
     func guardarOActualizarProducto(producto: [String: Any], idAUsar: String, completion: @escaping (Bool) -> Void) {
         let db = Firestore.firestore()
@@ -201,6 +201,45 @@ final class AdminService {
             "apellidos": apellidos
         ]) { error in
             completion(error == nil)
+        }
+    }
+    
+    func observarTodosLosPedidos(completion: @escaping ([Pedido]) -> Void) {
+        let db = Firestore.firestore()
+        // Usamos addSnapshotListener en lugar de getDocuments
+        db.collection("pedidos").addSnapshotListener { snapshot, error in
+            guard let docs = snapshot?.documents else {
+                completion([])
+                return
+            }
+            
+            let pedidos = docs.map { doc -> Pedido in
+                let data = doc.data()
+                let detallesData = data["detalles"] as? [[String: Any]] ?? []
+                let detalles = detallesData.map { d in
+                    PedidoDetalle(
+                        pedidoId: doc.documentID,
+                        productoId: d["productoId"] as? String ?? "",
+                        nombreProducto: d["nombreProducto"] as? String ?? "",
+                        cantidad: d["cantidad"] as? Int ?? 0,
+                        precioUnitario: d["precioUnitario"] as? Double ?? 0.0,
+                        comentario: d["comentario"] as? String
+                    )
+                }
+                
+                return Pedido(
+                    pedidoId: doc.documentID,
+                    numeroPedido: data["numeroPedido"] as? Int ?? 0,
+                    fecha: (data["fecha"] as? Timestamp)?.dateValue() ?? Date(),
+                    estado: EstadoPedido(rawValue: data["estado"] as? String ?? "") ?? .Pendiente,
+                    nombreCliente: data["nombreCliente"] as? String ?? "",
+                    total: data["total"] as? Double ?? 0.0,
+                    usuarioId: data["usuarioId"] as? String ?? "",
+                    sincronizado: data["sincronizado"] as? Bool ?? true,
+                    detalles: detalles
+                )
+            }
+            completion(pedidos)
         }
     }
 }

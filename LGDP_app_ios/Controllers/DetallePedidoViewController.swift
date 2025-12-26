@@ -8,7 +8,7 @@
 import UIKit
 
 class DetallePedidoViewController: UIViewController, UITableViewDataSource {
-
+    
     @IBOutlet weak var lblNumPedido: UILabel!
     @IBOutlet weak var lblFechaHora: UILabel!
     @IBOutlet weak var lblCliente: UILabel!
@@ -17,13 +17,13 @@ class DetallePedidoViewController: UIViewController, UITableViewDataSource {
     
     var pedido: PedidoEntity?
     var detallesArray: [PedidoDetalleEntity] = []
-
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         tblProductosPedPendiente.dataSource = self
         setupUI()
     }
-
+    
     private func setupUI() {
         guard let p = pedido else { return }
         
@@ -46,7 +46,7 @@ class DetallePedidoViewController: UIViewController, UITableViewDataSource {
         
         tblProductosPedPendiente.reloadData()
     }
-
+    
     // MARK: - Acciones de Botones
     @IBAction func btnAtendido(_ sender: Any) {
         actualizarEstado(nuevo: .Atendido)
@@ -67,12 +67,12 @@ class DetallePedidoViewController: UIViewController, UITableViewDataSource {
             }
         }
     }
-
+    
     // MARK: - TableView de Productos
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         return detallesArray.count
     }
-
+    
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: "productoPedidoCell", for: indexPath) as! ProductoPedidoTableViewCell
         cell.configurar(con: detallesArray[indexPath.row])

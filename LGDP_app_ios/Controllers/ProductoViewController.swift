@@ -58,7 +58,7 @@ class ProductoViewController: UIViewController, UITableViewDataSource, UITableVi
         }
         productoTableView.reloadData()
     }
-
+    
     // MARK: - TableView Methods
     
     func numberOfSections(in tableView: UITableView) -> Int {
@@ -96,7 +96,7 @@ class ProductoViewController: UIViewController, UITableViewDataSource, UITableVi
         
         // 4. Configurar la flecha
         headerCell.flechaImagen.transform = filteredSections[section].isExpanded ?
-            CGAffineTransform(rotationAngle: .pi / 2) : .identity
+        CGAffineTransform(rotationAngle: .pi / 2) : .identity
         
         // 5. Configurar el gesto de toque directamente en el contentView
         let tap = UITapGestureRecognizer(target: self, action: #selector(toggleSection(_:)))
@@ -105,7 +105,7 @@ class ProductoViewController: UIViewController, UITableViewDataSource, UITableVi
         
         return headerCell.contentView
     }
-
+    
     // Si falta este método, el header no se ve ni se puede tocar
     func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
         return 55
@@ -118,7 +118,7 @@ class ProductoViewController: UIViewController, UITableViewDataSource, UITableVi
         // Si hay texto en la barra de búsqueda, mejor no colapsar/expandir
         // para evitar que los resultados desaparezcan
         if let text = searchBar.text, !text.isEmpty { return }
-
+        
         // Cambiar el estado
         filteredSections[section].isExpanded.toggle()
         
@@ -131,7 +131,7 @@ class ProductoViewController: UIViewController, UITableViewDataSource, UITableVi
         // Animación de recarga de sección
         productoTableView.reloadSections(IndexSet(integer: section), with: .automatic)
     }
-
+    
     private func buscarIndexPath(para productoId: String) -> IndexPath? {
         for (sIndex, section) in filteredSections.enumerated() {
             if let pIndex = section.productos.firstIndex(where: { $0.id == productoId }) {
@@ -149,7 +149,7 @@ extension ProductoViewController: ProductoCellDelegate {
         
         guard let indexPath = buscarIndexPath(para: producto.id) else { return }
         let cell = productoTableView.cellForRow(at: indexPath) as? ProductoTableViewCell
-
+        
         if exitoStock {
             CarritoManager.shared.agregar(producto: producto, cantidad: cantidad)
             

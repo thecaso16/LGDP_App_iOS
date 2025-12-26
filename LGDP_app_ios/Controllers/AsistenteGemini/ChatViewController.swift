@@ -7,7 +7,7 @@ class ChatViewController: UIViewController {
     
     let chatService = ChatService()
     var mensajes: [(autor: String, texto: String)] = []
-
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         
@@ -19,7 +19,7 @@ class ChatViewController: UIViewController {
         tableView.rowHeight = UITableView.automaticDimension
         tableView.estimatedRowHeight = 44
     }
-
+    
     @IBAction func btnEnviarPresionado(_ sender: UIButton) {
         enviarMensaje()
     }
@@ -44,7 +44,7 @@ class ChatViewController: UIViewController {
             }
         }
     }
-
+    
     @IBAction func btnPreguntaSugeridaTap(_ sender: UIButton) {
         // Toma el texto del botón presionado y lo envía
         if let pregunta = sender.titleLabel?.text {
@@ -52,7 +52,7 @@ class ChatViewController: UIViewController {
             enviarMensaje()
         }
     }
-
+    
     func actualizarUI() {
         tableView.reloadData()
         
